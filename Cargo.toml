@@ -21,6 +21,7 @@ path = "src/lib.rs"
 
 [dependencies]
 sigmaos_dpkg_shlibs = { package = "sigmaos-dpkg-shlibs", path = "../SigmaOS-dpkg-shlibs" }
+sigmaos_dpkg = { path = "../SigmaOS-dpkg" }
 sigmaos_dpkg_parsechangelog = { package = "sigmaos-dpkg-parsechangelog", path = "../SigmaOS-dpkg-parsechangelog" }
 sigmaos_dpkg_architecture = { package = "sigmaos-dpkg-architecture", path = "../SigmaOS-dpkg-architecture" }
 regex = "1"
