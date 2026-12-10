@@ -1,0 +1,28 @@
+# AGENTS.md — SigmaOS-dpkg-gensymbols
+
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
+
+## Rules
+
+- No unsafe code (`#![forbid(unsafe_code)]`).
+- No hardcoded secrets — env vars or secret manager only.
+- GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
+- Single `main` branch; tests follow AAA pattern.
+- Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
+- NO DEMO & NO STUB — real working code only.
+
+## Component notes
+
+- Inspired by `dpkg-gensymbols` (dpkg-dev); adopts Debian packaging conventions.
+- Library discovery: walks the build tree finding ELF files with a SONAME.
+- Reference template: `debian/<pkg>.symbols[.<arch>]` or `-I<file>` override.
+- Check levels 0-4 mirror the real tool's severity ladder.
+- Unified diff output via built-in LCS-based differ (no external diff dep).
+- Depends on `sigmaos-dpkg-shlibs` for ELF analysis and symbol file parsing.
