@@ -10,9 +10,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** dpkg-gensymbols-compatible shared library symbols file generator: scans build tree for ELF libraries, merges dynamic symbols against reference template, computes diffs at configurable check levels
 - **Implementation:** Rust crate — 2 source file(s), ~746 LOC
 - **Language:** rust · **Maturity:** stable
-- **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** chore: update maturity evidence after differential verification (2026-12-10)
-- **Working tree:** 1 uncommitted change(s)
+- **Tests:** `tests/` present · **CI workflows:** 2
+- **Last commit:** docs: add current working and connection status (2026-12-12)
+- **Working tree:** clean
 
 ## Connection status
 
