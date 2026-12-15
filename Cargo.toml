@@ -20,10 +20,10 @@ name = "sigmaos_dpkg_gensymbols"
 path = "src/lib.rs"
 
 [dependencies]
-sigmaos_dpkg_shlibs = { package = "sigmaos-dpkg-shlibs", path = "../SigmaOS-dpkg-shlibs" }
-sigmaos_dpkg = { path = "../SigmaOS-dpkg" }
-sigmaos_dpkg_parsechangelog = { package = "sigmaos-dpkg-parsechangelog", path = "../SigmaOS-dpkg-parsechangelog" }
-sigmaos_dpkg_architecture = { package = "sigmaos-dpkg-architecture", path = "../SigmaOS-dpkg-architecture" }
+sigmaos_dpkg_shlibs = { package = "sigmaos-dpkg-shlibs", git = "https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-shlibs.git", rev = "4cb082620bf694a6e94dd6071405862595f4c829" }
+sigmaos_dpkg = { git = "https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg.git", rev = "2a8837f96629b76f0678b3a10347ddfca776ec1f" }
+sigmaos_dpkg_parsechangelog = { package = "sigmaos-dpkg-parsechangelog", git = "https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-parsechangelog.git", rev = "8f822b23e87e2d2f652a136daa6e67d3adf4f6f0" }
+sigmaos_dpkg_architecture = { package = "sigmaos-dpkg-architecture", git = "https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-architecture.git", rev = "2ac9fba42eeae449666744ea3a4fd1ac34e2d072" }
 regex = "1"
 
 [dev-dependencies]
