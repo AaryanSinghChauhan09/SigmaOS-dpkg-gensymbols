@@ -26,3 +26,7 @@ cargo fmt --check
 - Check levels 0-4 mirror the real tool's severity ladder.
 - Unified diff output via built-in LCS-based differ (no external diff dep).
 - Depends on `sigmaos-dpkg-shlibs` for ELF analysis and symbol file parsing.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-gensymbols-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
