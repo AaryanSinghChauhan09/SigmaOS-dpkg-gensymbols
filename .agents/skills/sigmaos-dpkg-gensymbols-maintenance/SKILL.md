@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-gensymbols-maintenance
-description: Maintain SigmaOS-dpkg-gensymbols (packaging): dpkg-gensymbols-compatible shared library symbols file generator: scans build tree for ELF libraries, merges dynamic symbols against reference template, computes diffs at configurable check levels
+description: "Maintain SigmaOS-dpkg-gensymbols (packaging): dpkg-gensymbols-compatible shared library symbols file generator: scans build tree for ELF libraries, merges dynamic symbols against reference template, computes diffs at configurable check levels"
 ---
 
 # SigmaOS-dpkg-gensymbols Maintenance & Parity Skill
