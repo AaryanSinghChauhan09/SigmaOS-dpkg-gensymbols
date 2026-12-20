@@ -49,6 +49,6 @@ it cannot collide with the corresponding Debian package.
 
 ## See Also
 
-- [SigmaOS-dpkg-shlibs](../SigmaOS-dpkg-shlibs) — ELF analysis and symbol file library
-- [SigmaOS-dpkg-shlibdeps](../SigmaOS-dpkg-shlibdeps) — shared library dependency resolver
-- [SigmaOS-dpkg-parsechangelog](../SigmaOS-dpkg-parsechangelog) — changelog version extraction
+- [SigmaOS-dpkg-shlibs](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-shlibs) — ELF analysis and symbol file library
+- [SigmaOS-dpkg-shlibdeps](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-shlibdeps) — shared library dependency resolver
+- [SigmaOS-dpkg-parsechangelog](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-parsechangelog) — changelog version extraction
