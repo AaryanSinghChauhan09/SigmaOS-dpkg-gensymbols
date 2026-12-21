@@ -26,6 +26,14 @@ cargo fmt --check
 - Check levels 0-4 mirror the real tool's severity ladder.
 - Unified diff output via built-in LCS-based differ (no external diff dep).
 - Depends on `sigmaos-dpkg-shlibs` for ELF analysis and symbol file parsing.
+- Diagnostics use `basename($0)`; raw perl warnings embed the full `$0`
+  path. `DPKG_GENSYMBOLS_CHECK_LEVEL` overrides `-c` even when empty —
+  `$compare` keeps perl string semantics (truthiness + numeric `ge`
+  warnings at script line 273).
+- Differential-verified vs `dpkg-gensymbols` 1.22.6: 82 scenarios
+  byte-identical. Known nondeterminism: the reference emits new/lost
+  library lists in perl hash order; we emit sorted order (the modal
+  reference order).
 
 ## Repository Skill
 

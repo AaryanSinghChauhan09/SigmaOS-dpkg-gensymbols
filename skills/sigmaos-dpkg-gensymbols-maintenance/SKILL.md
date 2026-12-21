@@ -27,7 +27,7 @@ Use this skill whenever modifying `SigmaOS-dpkg-gensymbols` code, tests, manifes
 
 - **Working State:** Implemented — dpkg-gensymbols CLI/library present; faithful-port audit pending
 - **Maturity:** Functional; pre-parity-audit
-- **Test Evidence:** 12 cargo tests; differential parity vs installed reference not yet run (tracked in wiki REMAINING_WORK.md P1 queue)
+- **Test Evidence:** cargo test: 12 CLI integration tests green; clippy -D warnings clean; fmt clean; 82/82 differential scenarios vs dpkg-gensymbols 1.22.6 (stdout/stderr/rc + generated symbols + diff output; -p/-P/-e/-v/-c/-q/-I/-O/-t/-V/-a/-d/-l, env CHECK_LEVEL, malformed templates, versioned symbols); tests/build-deb.sh PASS
 - **Next Milestone:** Differential-verify against the installed reference tool, then port gaps (see wiki REMAINING_WORK.md)
 - **CI Workflows:** .github/workflows/ci.yml
 - **Git State:** `main` @ 3617228 clean, pushed

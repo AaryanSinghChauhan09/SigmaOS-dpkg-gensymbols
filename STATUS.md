@@ -56,9 +56,9 @@ GPL-3.0-or-later, SigmaOS identity, no upstream references, fail-fast, secure de
 ## What's next
 
 - **Declared maturity:** `stable`
-- **Next milestone:** extend differential coverage to -l library dirs, -a arch override, and multi-stanza control files
-- **Test evidence:** cargo test: 12 CLI integration tests green; clippy -D warnings clean; fmt clean; 22/22 differential scenarios byte-identical vs dpkg-gensymbols 1.22.6 (stdout/stderr/rc + generated symbols + diff output); tests/build-deb.sh PASS
-- Declared next milestone: extend differential coverage to -l library dirs, -a arch override, and multi-stanza control files
+- **Next milestone:** extend differential coverage to deprecated-symbol comments, pattern-match edge cases, and multi-arch symbol files
+- **Test evidence:** cargo test: 12 CLI integration tests green; clippy -D warnings clean; fmt clean; 82/82 differential scenarios vs dpkg-gensymbols 1.22.6 (stdout/stderr/rc + generated symbols + diff output; -p/-P/-e/-v/-c/-q/-I/-O/-t/-V/-a/-d/-l, env CHECK_LEVEL, malformed templates, versioned symbols); tests/build-deb.sh PASS
+- Declared next milestone: extend differential coverage to deprecated-symbol comments, pattern-match edge cases, and multi-arch symbol files
 - Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 

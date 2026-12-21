@@ -331,18 +331,22 @@ fn errno_str() -> String {
 
 /// Run `dpkg-gensymbols`; returns the process exit code. All output
 /// (warnings, errors, diff, symbols file) is emitted inside.
-pub fn run(opts: &GenSymbolsOptions) -> i32 {
+/// `prog0` is `$0` as invoked; diagnostics use `basename($0)` while
+/// raw perl `warn` output embeds the full `$0` path.
+pub fn run(opts: &GenSymbolsOptions, prog0: &str) -> i32 {
     // report_options(debug_level => $debug)
-    sigmaos_dpkg_shlibs::set_progname("sigmaos-dpkg-gensymbols");
+    let prog = prog0.rsplit('/').next().unwrap_or(prog0);
+    sigmaos_dpkg_shlibs::set_progname(prog);
     sigmaos_dpkg_shlibs::set_quiet_warnings(opts.quiet);
     sigmaos_dpkg_shlibs::set_debug_level(if opts.debug { 1 } else { 0 });
 
-    let mut compare = opts.compare;
-    if let Ok(v) = std::env::var("DPKG_GENSYMBOLS_CHECK_LEVEL") {
-        if let Ok(n) = v.parse::<i32>() {
-            compare = n;
-        }
-    }
+    // $compare — CLI -c<int>, overridden by DPKG_GENSYMBOLS_CHECK_LEVEL
+    // when the variable exists (even empty). Kept as the raw string:
+    // perl truthiness and numeric ge semantics differ from an int.
+    let compare_raw = match std::env::var("DPKG_GENSYMBOLS_CHECK_LEVEL") {
+        Ok(v) => v,
+        Err(_) => opts.compare.to_string(),
+    };
 
     // -p<pkg> validated at option-parse time in the real script; here
     // the check runs before control fallback.
@@ -412,7 +416,7 @@ pub fn run(opts: &GenSymbolsOptions) -> i32 {
         if Path::new(file).exists() {
             debug(1, &format!("Using references symbols from {file}"));
             symfile.load(file);
-            if compare != 0 || !opts.quiet {
+            if perl_true(&compare_raw) || !opts.quiet {
                 ref_symfile.load(file);
             }
             break;
@@ -491,11 +495,15 @@ pub fn run(opts: &GenSymbolsOptions) -> i32 {
     // Check if generated files differs from reference file.
     let mut exitcode: i32 = 0;
 
-    if compare != 0 || !opts.quiet {
-        let new_libs = symfile.new_libs(&ref_symfile);
+    if perl_true(&compare_raw) || !opts.quiet {
+        // perl hash order is nondeterministic; the modal order is
+        // sorted, so sort for the best stable approximation.
+        let mut new_libs = symfile.new_libs(&ref_symfile);
+        new_libs.sort();
         if !new_libs.is_empty() {
             compare_problem(
-                compare,
+                &compare_raw,
+                prog0,
                 4,
                 &format!(
                     "new libraries appeared in the symbols file: {}",
@@ -504,10 +512,12 @@ pub fn run(opts: &GenSymbolsOptions) -> i32 {
                 &mut exitcode,
             );
         }
-        let lost_libs = symfile.lost_libs(&ref_symfile);
+        let mut lost_libs = symfile.lost_libs(&ref_symfile);
+        lost_libs.sort();
         if !lost_libs.is_empty() {
             compare_problem(
-                compare,
+                &compare_raw,
+                prog0,
                 3,
                 &format!(
                     "some libraries disappeared in the symbols file: {}",
@@ -518,7 +528,8 @@ pub fn run(opts: &GenSymbolsOptions) -> i32 {
         }
         if !symfile.new_symbols(&ref_symfile, false).is_empty() {
             compare_problem(
-                compare,
+                &compare_raw,
+                prog0,
                 2,
                 "some new symbols appeared in the symbols file: see diff output below",
                 &mut exitcode,
@@ -526,7 +537,8 @@ pub fn run(opts: &GenSymbolsOptions) -> i32 {
         }
         if !symfile.lost_symbols(&ref_symfile).is_empty() {
             compare_problem(
-                compare,
+                &compare_raw,
+                prog0,
                 1,
                 "some symbols or patterns disappeared in the symbols file: see diff output below",
                 &mut exitcode,
@@ -583,10 +595,87 @@ pub fn run(opts: &GenSymbolsOptions) -> i32 {
     exitcode
 }
 
+/// Perl truthiness: only `undef`, `""` and `"0"` are false.
+fn perl_true(s: &str) -> bool {
+    !s.is_empty() && s != "0"
+}
+
+/// Perl numification for `$compare >= $level`: leading numeric prefix,
+/// `Argument "…" isn't numeric` warning at the caller's line when the
+/// string is not fully numeric. Returns the numeric value.
+fn perl_num(s: &str, prog0: &str) -> i64 {
+    let t = s.trim_start_matches(|c: char| c.is_whitespace());
+    let bytes = t.as_bytes();
+    let mut i = 0;
+    if i < bytes.len() && (bytes[i] == b'+' || bytes[i] == b'-') {
+        i += 1;
+    }
+    let int_start = i;
+    while i < bytes.len() && bytes[i].is_ascii_digit() {
+        i += 1;
+    }
+    let mut saw_digits = i > int_start;
+    if i < bytes.len() && bytes[i] == b'.' {
+        let dot = i;
+        i += 1;
+        let frac_start = i;
+        while i < bytes.len() && bytes[i].is_ascii_digit() {
+            i += 1;
+        }
+        if i > frac_start || saw_digits {
+            saw_digits = true;
+            let _ = dot;
+        } else {
+            i = dot;
+        }
+    }
+    if !saw_digits {
+        perl_numeric_warn(s, prog0);
+        return 0;
+    }
+    if i < bytes.len() && (bytes[i] == b'e' || bytes[i] == b'E') {
+        let e = i;
+        i += 1;
+        if i < bytes.len() && (bytes[i] == b'+' || bytes[i] == b'-') {
+            i += 1;
+        }
+        let exp_start = i;
+        while i < bytes.len() && bytes[i].is_ascii_digit() {
+            i += 1;
+        }
+        if i == exp_start {
+            i = e;
+        }
+    }
+    // Trailing whitespace is fine; anything else makes it non-numeric.
+    if t[i..].trim().is_empty() {
+        let numstr = &t[..i];
+        return numstr.parse::<f64>().unwrap_or(0.0) as i64;
+    }
+    perl_numeric_warn(s, prog0);
+    t[..i].parse::<f64>().unwrap_or(0.0) as i64
+}
+
+/// `Argument "…" isn't numeric in numeric ge (>=) at $0 line 273.`
+fn perl_numeric_warn(raw: &str, prog0: &str) {
+    let mut esc = String::new();
+    for c in raw.chars() {
+        match c {
+            '\\' => esc.push_str("\\\\"),
+            '"' => esc.push_str("\\\""),
+            '\n' => esc.push_str("\\n"),
+            '\t' => esc.push_str("\\t"),
+            c if c.is_control() => esc.push_str(&format!("\\x{:02x}", c as u32)),
+            c => esc.push(c),
+        }
+    }
+    eprintln!("Argument \"{esc}\" isn't numeric in numeric ge (>=) at {prog0} line 273.");
+}
+
 /// `compare_problem($level, $msg)` — errormsg + exitcode when the
 /// compare level reaches `$level`, else warning (quiet-gated).
-fn compare_problem(compare: i32, level: i32, msg: &str, exitcode: &mut i32) {
-    if compare >= level {
+fn compare_problem(compare_raw: &str, prog0: &str, level: i32, msg: &str, exitcode: &mut i32) {
+    if perl_num(compare_raw, prog0) >= level as i64 {
         errormsg(msg);
         *exitcode = level;
     } else {
