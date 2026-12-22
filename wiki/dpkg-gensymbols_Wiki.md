@@ -6,7 +6,7 @@ dpkg-gensymbols-compatible shared library symbols file generator: scans build tr
 
 SigmaOS-dpkg-gensymbols is a SigmaOS component. **Kind:** tool · **Category:** packaging
 
-**Provides:** `dpkg-gensymbols` `sigmaos-dpkg-gensymbols`
+**Provides:** `sigmaos-dpkg-gensymbols`
 
 **Depends on:** `sigmaos-dpkg-shlibs` `sigmaos-dpkg-architecture` `sigmaos-dpkg-parsechangelog`
 
