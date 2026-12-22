@@ -8,7 +8,7 @@ SigmaOS-dpkg-gensymbols is a SigmaOS component. **Kind:** tool · **Category:** 
 
 **Provides:** `sigmaos-dpkg-gensymbols`
 
-**Depends on:** `sigmaos-dpkg-shlibs` `sigmaos-dpkg-architecture` `sigmaos-dpkg-parsechangelog`
+**Depends on:** `SigmaOS-dpkg-shlibs` `SigmaOS-dpkg-parsechangelog`
 
 **License:** GPL-3.0-or-later · **Maturity:** stable
 
