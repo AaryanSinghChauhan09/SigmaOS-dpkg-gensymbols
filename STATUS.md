@@ -16,7 +16,7 @@
 ## Contract
 
 - Provides:  `sigmaos-dpkg-gensymbols`
-- Depends on:  sigmaos-dpkg-shlibs  sigmaos-dpkg-architecture  sigmaos-dpkg-parsechangelog
+- Depends on:  SigmaOS-dpkg-shlibs  SigmaOS-dpkg-parsechangelog
 - Interconnect hook: `tools-sigmaos.sh`
 
 ## Connection status
