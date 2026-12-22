@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-gensymbols
 - **Description:** dpkg-gensymbols-compatible shared library symbols file generator: scans build tree for ELF libraries, merges dynamic symbols against reference template, computes diffs at configurable check levels
-- **Implementation:** Rust — 3 source file(s), ~962 LOC + 3 shell script(s), ~137 LOC
+- **Implementation:** Rust — 3 source file(s), ~1066 LOC + 3 shell script(s), ~137 LOC
 - **Language:** rust · **Maturity:** stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(status): add generated What's-next block (maturity + milestone) (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** fix: replace scaffold Apache-2.0 LICENSE with GPL-3.0-or-later text (2026-12-22)
+- **Working tree:** clean
 
 ## Connection status
 
@@ -26,9 +26,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## What's next
 
 - **Declared maturity:** `stable`
-- **Next milestone:** extend differential coverage to -l library dirs, -a arch override, and multi-stanza control files
-- **Test evidence:** cargo test: 12 CLI integration tests green; clippy -D warnings clean; fmt clean; 22/22 differential scenarios byte-identical vs dpkg-gensymbols 1.22.6 (stdout/stderr/rc + generated symbols + diff output); tests/build-deb.sh PASS
-- Declared next milestone: extend differential coverage to -l library dirs, -a arch override, and multi-stanza control files
+- **Next milestone:** extend differential coverage to deprecated-symbol comments, pattern-match edge cases, and multi-arch symbol files
+- **Test evidence:** cargo test: 12 CLI integration tests green; clippy -D warnings clean; fmt clean; 82/82 differential scenarios vs dpkg-gensymbols 1.22.6 (stdout/stderr/rc + generated symbols + diff output; -p/-P/-e/-v/-c/-q/-I/-O/-t/-V/-a/-d/-l, env CHECK_LEVEL, malformed templates, versioned symbols); tests/build-deb.sh PASS
+- Declared next milestone: extend differential coverage to deprecated-symbol comments, pattern-match edge cases, and multi-arch symbol files
 - Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
