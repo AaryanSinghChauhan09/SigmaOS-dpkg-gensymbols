@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** `sigmaos-dpkg-gensymbols`
+- **Provides:** sigmaos-dpkg-gensymbols
 - **Depends on:** sigmaos-dpkg-shlibs, sigmaos-dpkg-architecture, sigmaos-dpkg-parsechangelog
 
 ## What's next
