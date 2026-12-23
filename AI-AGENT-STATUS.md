@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~1066 LOC + 3 shell script(s), ~137 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** fix: sync depends_on contract with ACTIVE registry wiring (2026-12-22)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** chore(manifest): sync contract fields, test evidence, language (2026-12-23)
+- **Working tree:** clean
 
 ## Connection status
 
@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** sigmaos-dpkg-gensymbols
+- **Provides:** dpkg-gensymbols, sigmaos-dpkg-gensymbols
 - **Depends on:** SigmaOS-dpkg-architecture, SigmaOS-dpkg-parsechangelog, SigmaOS-dpkg-shlibs
 
 ## What's next
