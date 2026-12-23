@@ -58,3 +58,7 @@ it cannot collide with the corresponding Debian package.
 - [SigmaOS-dpkg-shlibs](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-shlibs) — ELF analysis and symbol file library
 - [SigmaOS-dpkg-shlibdeps](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-shlibdeps) — shared library dependency resolver
 - [SigmaOS-dpkg-parsechangelog](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-parsechangelog) — changelog version extraction
+
+## Depends on
+
+- [SigmaOS-dpkg-architecture](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-architecture) — Resolves build, host, and target architecture names, GNU tuples, and multiarch paths
