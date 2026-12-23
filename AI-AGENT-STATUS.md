@@ -9,10 +9,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Component:** SigmaOS-dpkg-gensymbols
 - **Description:** dpkg-gensymbols-compatible shared library symbols file generator: scans build tree for ELF libraries, merges dynamic symbols against reference template, computes diffs at configurable check levels
 - **Implementation:** Rust — 3 source file(s), ~1066 LOC + 3 shell script(s), ~137 LOC
-- **Language:** rust · **Maturity:** stable
+- **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** fix: sync depends_on contract with ACTIVE registry wiring (2026-12-22)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -25,7 +25,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `stable`
+- **Declared maturity:** `Stable`
 - **Next milestone:** extend differential coverage to deprecated-symbol comments, pattern-match edge cases, and multi-arch symbol files
 - **Test evidence:** cargo test: 12 CLI integration tests green; clippy -D warnings clean; fmt clean; 82/82 differential scenarios vs dpkg-gensymbols 1.22.6 (stdout/stderr/rc + generated symbols + diff output; -p/-P/-e/-v/-c/-q/-I/-O/-t/-V/-a/-d/-l, env CHECK_LEVEL, malformed templates, versioned symbols); tests/build-deb.sh PASS
 - Declared next milestone: extend differential coverage to deprecated-symbol comments, pattern-match edge cases, and multi-arch symbol files
