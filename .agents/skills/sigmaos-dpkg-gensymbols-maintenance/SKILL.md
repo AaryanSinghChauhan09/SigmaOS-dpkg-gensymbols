@@ -20,8 +20,8 @@ Use this skill whenever modifying `SigmaOS-dpkg-gensymbols` code, tests, manifes
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
-| **Provides** | "dpkg-gensymbols", "sigmaos-dpkg-gensymbols" |
-| **Depends on** | "sigmaos-dpkg-shlibs", "sigmaos-dpkg-architecture", "sigmaos-dpkg-parsechangelog" |
+| **Provides** | "sigmaos-dpkg-gensymbols" |
+| **Depends on** | "SigmaOS-dpkg-architecture", "SigmaOS-dpkg-parsechangelog", "SigmaOS-dpkg-shlibs" |
 
 ## 2. Current Status
 
