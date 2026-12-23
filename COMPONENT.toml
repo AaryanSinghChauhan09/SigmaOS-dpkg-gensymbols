@@ -4,6 +4,7 @@ kind = "tool"
 version = "0.1.0"
 format = "rust"
 id = "dpkg-gensymbols"
+language = "rust"
 license = "GPL-3.0-or-later"
 description = "dpkg-gensymbols-compatible shared library symbols file generator: scans build tree for ELF libraries, merges dynamic symbols against reference template, computes diffs at configurable check levels"
 
