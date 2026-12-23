@@ -14,7 +14,7 @@ branch = "main"
 docs = "README.md"
 
 [contract]
-provides = ["sigmaos-dpkg-gensymbols"]
+provides = ["dpkg-gensymbols", "sigmaos-dpkg-gensymbols"]
 depends_on = ["SigmaOS-dpkg-architecture", "SigmaOS-dpkg-parsechangelog", "SigmaOS-dpkg-shlibs"]
 [maturity]
 status = "Stable"
