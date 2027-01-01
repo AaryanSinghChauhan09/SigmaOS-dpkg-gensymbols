@@ -8,15 +8,15 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-gensymbols
 - **Description:** dpkg-gensymbols-compatible shared library symbols file generator: scans build tree for ELF libraries, merges dynamic symbols against reference template, computes diffs at configurable check levels
-- **Implementation:** Rust — 3 source file(s), ~1066 LOC + 3 shell script(s), ~137 LOC
+- **Implementation:** Rust — 3 source file(s), ~1066 LOC + 3 shell script(s), ~180 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
 - **Working tree:** clean
 
 ## Connection status
 
-- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-gensymbols.git
+- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-gensymbols
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
