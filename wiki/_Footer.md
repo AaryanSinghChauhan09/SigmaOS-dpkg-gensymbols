@@ -1,0 +1,1 @@
+**SigmaOS-dpkg-gensymbols** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-gensymbols) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-gensymbols/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)

@@ -1,6 +1,6 @@
 ## SigmaOS-dpkg-gensymbols
 
-- [Home](Home.md) — SigmaOS-dpkg-gensymbols Wiki
+- [Home](Home.md)
 - [dpkg-gensymbols_Wiki](dpkg-gensymbols_Wiki.md) — SigmaOS-dpkg-gensymbols Component Wiki
 
 ## Fleet
