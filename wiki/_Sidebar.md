@@ -1,6 +1,7 @@
 ## SigmaOS-dpkg-gensymbols
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-dpkg-gensymbols — Development Plan
 - [dpkg-gensymbols_Wiki](dpkg-gensymbols_Wiki.md) — SigmaOS-dpkg-gensymbols Component Wiki
 
 ## Fleet
